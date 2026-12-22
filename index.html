@@ -85,6 +85,7 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 @media(max-width:760px){dialog[open]{flex-direction:column;gap:14px}#stage .v{height:min(68dvh,155vw)}#stage .h{width:92vw}#info{width:92vw}#info h3{font-size:20px}#info p{margin-top:4px;font-size:15px}}
 @media(max-width:380px){#top{gap:9px;padding:0 12px;font-size:13px}.lang button{padding:5px 8px}}
 #ibero h2{font-size:calc(40*var(--u))}@media(max-width:760px){#ibero h2{font-size:calc(37*var(--u))}#ph{top:28px}}
+.ct .cta .btn{margin-top:0;font-size:calc(18*var(--u))}#said{min-height:1.5em;margin:calc(10*var(--u)) 0;font-size:calc(15*var(--u))}
 </style></head><body>
 <header id="top"><b>Rodrigo Vega Izcoa</b><span id="hint" data-es="Desplázate, arrastra o usa las flechas para girar la sala">Scroll, drag or use the arrow keys to turn the room</span><button id="plain" data-es="Vista simple">Plain view</button><div class="lang" role="group" aria-label="Language / Idioma"><button data-l="en" aria-pressed="true" aria-label="English">EN</button><button data-l="es" aria-pressed="false" aria-label="Español">ES</button></div></header>
 <canvas id="wall" aria-hidden="true"></canvas>
@@ -103,7 +104,7 @@ dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:n
 <li><time data-es="2026 a hoy">2026 to now</time><div><h3 data-es="Maestría en Cine, CINEMA">MFA in Filmmaking, CINEMA</h3><p data-es="Puebla. En curso.">Puebla, Mexico. In progress.</p></div><a href="https://cinema.edu.mx" target="_blank" rel="noopener"><img src="assets/logos/cinema.svg" alt="CINEMA"></a></li>
 <li><time data-es="2022 a 2026">2022 to 2026</time><div><h3 data-es="Licenciatura en Comunicación, IBERO Puebla">B.A. in Communication, IBERO Puebla</h3><p data-es="También produje Reels semanales para los canales de la universidad.">I also produced weekly Reels for the university's channels.</p></div><a href="https://www.iberopuebla.mx" target="_blank" rel="noopener"><img src="assets/logos/ibero.svg" alt="IBERO Puebla"></a></li>
 <li><time data-es="2023 a 2025">2023 to 2025</time><div><h3>Digital storyteller, Living Water Ministries</h3><p data-es="Michigan, en sitio y remoto.">Michigan, on site and remote.</p></div><a href="https://elcalivingwater.com" target="_blank" rel="noopener"><img src="assets/logos/lwm.png" alt="Living Water Ministries"></a></li></ol></div><div class="p tx"><p class="tools" data-es="Trabajo con DaVinci Resolve Studio, Premiere Pro, After Effects, Illustrator, Photoshop, Audition, CapCut, Frame.io, Topaz Video AI, Higgsfield y ElevenLabs.">I work with DaVinci Resolve Studio, Premiere Pro, After Effects, Illustrator, Photoshop, Audition, CapCut, Frame.io, Topaz Video AI, Higgsfield and ElevenLabs.</p></div></section>
-<section id="contact" data-c="gold" data-en-n="Contact" data-es-n="Contacto"><div class="p t w ct"><h2 data-es="¿Tienes material por editar?">Have footage to cut?</h2><a class="mail" href="https://www.linkedin.com/in/rodrigo-vega-izcoa-002673407" target="_blank" rel="noopener" data-es="Escríbeme por LinkedIn">Message me on LinkedIn</a><div class="links"><a href="https://www.upwork.com/freelancers/~019ea0c68a4fb9f855" target="_blank" rel="noopener">Upwork</a><a href="https://github.com/Royo2000" target="_blank" rel="noopener">GitHub</a></div><p data-es="Puebla, México. Trabajo en horarios de Estados Unidos.">Puebla, Mexico. Working US hours.</p></div></section>
+<section id="contact" data-c="gold" data-en-n="Contact" data-es-n="Contacto"><div class="p t w ct"><h2 data-es="¿Tienes material por editar?">Have footage to cut?</h2><div class="cta"><button class="btn" id="mail" data-m="dmVpenJveTJAZ21haWwuY29t" data-es="Escríbeme un correo">Email me</button><a class="btn o" href="assets/Rodrigo_Vega_Izcoa_CV.pdf" download data-es="Descargar CV (en inglés)">Download CV</a></div><p id="said" role="status"></p><div class="links"><a href="https://www.linkedin.com/in/rodrigo-vega-izcoa-002673407" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.upwork.com/freelancers/~019ea0c68a4fb9f855" target="_blank" rel="noopener">Upwork</a><a href="https://github.com/Royo2000" target="_blank" rel="noopener">GitHub</a></div><p data-es="Puebla, México. Trabajo en horarios de Estados Unidos.">Puebla, Mexico. Working US hours.</p></div></section>
 </main>
 <nav id="bar" aria-label="Sections"><strong id="here" aria-hidden="true"></strong><div id="segs"></div><i id="ph"></i></nav>
 <dialog id="view"><button id="x" aria-label="Close">×</button><div id="stage"></div><div id="info"></div></dialog>
@@ -245,6 +246,10 @@ document.addEventListener('click',e=>{const b=e.target.closest('.shot,.list butt
     const p=b.closest('article');if(p)$$('h3,p',p).forEach(n=>info.append(n.cloneNode(true)))}
   if(live)live.pause();v.pause();view.showModal()});
 view.addEventListener('close',()=>{stage.innerHTML='';settle.p=null});view.onclick=e=>{if(e.target===view||e.target===stage)view.close()};$('#x').onclick=()=>view.close();
+
+/* correo: la dirección no se muestra; abre la app de correo y la deja copiada por si no hay app */
+$('#mail').onclick=e=>{const a=atob(e.currentTarget.dataset.m),say=()=>{$('#said').textContent=lang==='es'?'¿No se abrió tu correo? Ya copié la dirección, solo pégala.':"Mail app didn't open? The address is copied, just paste it."};
+  if(navigator.clipboard)navigator.clipboard.writeText(a).then(say,()=>{});location.href='mailto:'+a};
 
 /* arranque */
 const q=new URLSearchParams(location.search).get('lang'),l0=store.get('lang')||(hispanic()?'es':'en');
